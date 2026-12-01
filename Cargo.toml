@@ -1,0 +1,46 @@
+[package]
+name = "edom-helia"
+description = "The helia package: notes with the helia tool (helia.el and friends), over the core's package API"
+version = "0.1.0"
+edition = "2021"
+license = "0BSD"
+readme = "README.md"
+publish = false
+# One test binary for all of tests/ (tests/all.rs, decision 0153).
+autotests = false
+
+[dependencies]
+# The package API, not the core (decision 0039; packages/api/tests/facade.rs).
+edom-api = { git = "https://github.com/edom-editor/edom", branch = "main" }
+# The lsp package, whose servers this one attaches or configures (decision 0043).
+edom-lsp = { git = "https://github.com/edom-editor/edom-lsp", branch = "main" }
+edom-protocol = { git = "https://github.com/edom-editor/edom", branch = "main" }
+# URL parsing for references' PDF links. Already in the build through the core.
+url = "2.5"
+# The daemon's JSON-RPC, the CLI's output and the sync replica's replies. Already in the
+# build through the core.
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[dev-dependencies]
+# What the tests share (decision 0153).
+edom-test-support = { git = "https://github.com/edom-editor/edom", branch = "main", features = ["editor"] }
+# An example init file's keys, bound from Rust (decision 0127).
+edom-example-config = { git = "https://github.com/edom-editor/edom", branch = "main" }
+# Tests drive the whole editor, so they may use the core directly.
+edom-core = { git = "https://github.com/edom-editor/edom", branch = "main" }
+# The packages compiled into edom, for tests that drive edom as the app has it
+# (decision 0039).
+edom-dist = { git = "https://github.com/edom-editor/edom", branch = "main" }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[[test]]
+name = "all"
+path = "tests/all.rs"
+
+# A repository of its own (edom decision 0182), not a member of another workspace.
+[workspace]
